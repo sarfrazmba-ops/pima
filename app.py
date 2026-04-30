@@ -1,9 +1,13 @@
 import streamlit as st
 import joblib
 import numpy as np
+import os
 
-model = joblib.load('diabetes_model.pkl')
+# Load model with robust path handling
+model_path = os.path.join(os.path.dirname(__file__), 'diabetes_model.pkl')
+model = joblib.load(model_path)
 
+st.set_page_config(page_title="Diabetes Prediction", layout="centered")
 st.title('Diabetes Prediction App')
 
 st.write('Enter the following details to predict diabetes:')
